@@ -1,11 +1,41 @@
 # Context: ml-developer
-# Resources relevant to the "ml-developer" developer context. The context is implied
-# by this file's name. Each resource carries its `category`. Keep entries alphabetical
-# by name, and bump this context's count in ../registry.yaml on change. A resource
-# here that also serves other contexts must appear -- identically -- in those files
-# too (CI checks). See ../README.md for the entry format and rules.
+# Resources relevant to the "ml-developer" developer context. The context is
+# implied by this file's name. Each resource carries its `category`. Keep entries
+# alphabetical by name, and bump this context's count in ../registry.yaml on change.
+# A resource here that also serves other contexts must appear -- identically -- in
+# those files too (CI checks). See ../README.md for the entry format and rules.
 
 resources:
+  - name: Arm ML Inference Advisor (MLIA)
+    url: https://github.com/arm/mlia
+    category: profiling-optimization
+    when_to_use: >-
+      The ML Inference Advisor analyzes a neural network against a target Arm IP (Ethos-U,
+      Cortex) and reports how to make it run better -- operator compatibility, performance
+      estimates, and optimization (pruning / clustering) guidance. Reach for it before
+      deploying a model to an Arm edge target.
+    example_use_case: >-
+      A team is about to deploy a vision model to an Ethos-U microNPU and is unsure it
+      will fit or run fast enough. The agent runs MLIA against the model and target, gets
+      back which operators fall off the accelerator, the estimated cycles, and concrete
+      optimization advice, applies the suggested clustering, and re-checks -- landing a
+      model that maps cleanly onto the NPU.
+
+  - name: Arm ML SDK for Vulkan
+    url: https://github.com/arm/ai-ml-sdk-for-vulkan
+    category: sdks-tools
+    when_to_use: >-
+      The Arm ML SDK for Vulkan helps you build, convert, and run ML workloads through the
+      ML extensions for Vulkan -- natively on GPUs whose driver implements those
+      extensions, with an emulation layer for development on any Vulkan device. Reach for
+      it when deploying ML inference into a Vulkan or graphics pipeline on Arm mobile.
+    example_use_case: >-
+      A team wants to run an ML model inside their Vulkan-based mobile app without bolting
+      on a separate inference runtime. The agent uses the Arm ML SDK for Vulkan to convert
+      the model to the VGF format and run it through the Vulkan ML extensions with the
+      scenario runner, verifying it executes on the target mobile GPU alongside the render
+      pipeline.
+
   - name: Arm Performix
     url: https://developer.arm.com/servers-and-cloud-computing/arm-performix
     category: profiling-optimization
@@ -22,3 +52,17 @@ resources:
       that fell back to a generic path with no Arm SIMD, swaps in a SIMD-enabled parser
       build, and re-profiles to confirm latency drops back in line -- clearing the
       migration to ship.
+
+  - name: Neural Graphics Model Gym
+    url: https://github.com/arm/neural-graphics-model-gym
+    category: sdks-tools
+    when_to_use: >-
+      A Python toolkit for developing, training, and evaluating real-time neural-graphics
+      ML models (e.g. neural super-sampling / upscaling) targeted at Arm mobile GPUs.
+      Reach for it when building or fine-tuning a neural-graphics model for a game or
+      mobile rendering pipeline.
+    example_use_case: >-
+      A mobile game studio wants ML-based upscaling to raise fidelity without spending
+      more GPU. The agent uses Neural Graphics Model Gym to train and evaluate a neural
+      super-sampling model on the studio's frames, exports it for the Arm mobile GPU path,
+      and checks the quality-versus-cost tradeoff before it goes into the engine.

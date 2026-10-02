@@ -1,0 +1,50 @@
+# Context: mobile-games
+# Resources relevant to the "mobile-games" developer context. The context is
+# implied by this file's name. Each resource carries its `category`. Keep entries
+# alphabetical by name, and bump this context's count in ../registry.yaml on change.
+# A resource here that also serves other contexts must appear -- identically -- in
+# those files too (CI checks). See ../README.md for the entry format and rules.
+
+resources:
+  - name: Arm Accuracy Super Resolution (ASR)
+    url: https://github.com/arm/accuracy-super-resolution
+    category: sdks-tools
+    when_to_use: >-
+      Arm Accuracy Super Resolution (ASR) is a mobile-optimized temporal upscaling
+      technique (derived from AMD FSR2) that raises rendered image fidelity while cutting
+      GPU cost on mobile. Reach for it when a mobile or game rendering pipeline needs more
+      visual quality within a tight Arm GPU budget.
+    example_use_case: >-
+      A mobile game is GPU-bound at native resolution and dropping frames. The agent
+      integrates Arm ASR so the game renders at a lower internal resolution and upscales,
+      tunes the integration for the target Arm GPU, and confirms the frame rate recovers
+      while image quality holds -- reclaiming GPU budget with no visible quality hit.
+
+  - name: Arm ML SDK for Vulkan
+    url: https://github.com/arm/ai-ml-sdk-for-vulkan
+    category: sdks-tools
+    when_to_use: >-
+      The Arm ML SDK for Vulkan helps you build, convert, and run ML workloads through the
+      ML extensions for Vulkan -- natively on GPUs whose driver implements those
+      extensions, with an emulation layer for development on any Vulkan device. Reach for
+      it when deploying ML inference into a Vulkan or graphics pipeline on Arm mobile.
+    example_use_case: >-
+      A team wants to run an ML model inside their Vulkan-based mobile app without bolting
+      on a separate inference runtime. The agent uses the Arm ML SDK for Vulkan to convert
+      the model to the VGF format and run it through the Vulkan ML extensions with the
+      scenario runner, verifying it executes on the target mobile GPU alongside the render
+      pipeline.
+
+  - name: Neural Graphics Model Gym
+    url: https://github.com/arm/neural-graphics-model-gym
+    category: sdks-tools
+    when_to_use: >-
+      A Python toolkit for developing, training, and evaluating real-time neural-graphics
+      ML models (e.g. neural super-sampling / upscaling) targeted at Arm mobile GPUs.
+      Reach for it when building or fine-tuning a neural-graphics model for a game or
+      mobile rendering pipeline.
+    example_use_case: >-
+      A mobile game studio wants ML-based upscaling to raise fidelity without spending
+      more GPU. The agent uses Neural Graphics Model Gym to train and evaluate a neural
+      super-sampling model on the studio's frames, exports it for the Arm mobile GPU path,
+      and checks the quality-versus-cost tradeoff before it goes into the engine.
