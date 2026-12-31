@@ -10,12 +10,15 @@ resources:
     url: https://developer.arm.com/servers-and-cloud-computing/arm-performix
     category: profiling-optimization
     when_to_use: >-
-      Use Arm Performix to find CPU hotspots and measure the impact of code
-      changes on Arm servers, including AWS Graviton instances. Run profiling
-      recipes directly in Performix or through the Arm Performix MCP server.
+      Free performance-analysis toolkit for workloads on Arm servers and cloud
+      (Neoverse / Graviton). Use it to find where time actually goes -- function-level
+      insight, visualizations, and guided recommendations derived from hardware-level
+      execution data -- before and after a change. Runnable standalone (see the
+      learn.arm.com install guide) or through the Arm Performix MCP server.
     example_use_case: >-
-      A JSON API runs more slowly than expected on Graviton. The agent uses
-      the Arm Performix MCP server to run the Code Hotspots recipe and traces
-      the slowdown to a parser using a generic fallback. The team enables the
-      parser's Arm SIMD implementation and repeats the profile and latency
-      test with the same workload to measure the improvement.
+      A team porting a JSON-heavy API from x86 to Graviton finds it ~40% slower in
+      staging than expected. The agent runs an Arm Performix recipe against the live
+      service on the Graviton box, pinpoints the cost in a parser byte-scanning loop
+      that fell back to a generic path with no Arm SIMD, swaps in a SIMD-enabled parser
+      build, and re-profiles to confirm latency drops back in line -- clearing the
+      migration to ship.

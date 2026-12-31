@@ -10,27 +10,32 @@ resources:
     url: https://github.com/arm/mcp
     category: mcp-servers
     when_to_use: >-
-      Use Arm MCP Server 4.0.0 or later to search Arm documentation and check
-      software compatibility with knowledge_base_search. For migration scans,
-      container image checks, and static assembly analysis, the agent follows
-      the server's skill instructions and runs commands in its own shell.
+      Arm MCP Server 4.0.0 provides knowledge_base_search for semantic search
+      over Arm docs and learning resources, plus Agent Skills for x86-to-Arm
+      migration, container architecture checks, and static assembly analysis.
+      Reach for it when you need grounded Arm knowledge or want to check or
+      port code for Arm.
     example_use_case: >-
-      A team is moving a Python service with a C++ extension from x86 to AWS
-      Graviton. The agent follows the migration and container inspection skills
-      to scan the source and check whether the base image supports linux/arm64.
-      It uses knowledge_base_search to find an Arm equivalent for an x86
-      intrinsic, updates the extension, and runs the tests on Graviton.
+      A team porting a Python/C++ service from x86 to Graviton is unsure which
+      dependencies are Arm-ready. The agent queries the Arm MCP Server to
+      search Arm's docs, then follows the skill instructions to run migration
+      and container checks in its own shell. It identifies the specific packages
+      that need an aarch64 build and applies the recommended fixes so the
+      service builds and passes on Graviton.
 
   - name: Arm Performix
     url: https://developer.arm.com/servers-and-cloud-computing/arm-performix
     category: profiling-optimization
     when_to_use: >-
-      Use Arm Performix to find CPU hotspots and measure the impact of code
-      changes on Arm servers, including AWS Graviton instances. Run profiling
-      recipes directly in Performix or through the Arm Performix MCP server.
+      Free performance-analysis toolkit for workloads on Arm servers and cloud
+      (Neoverse / Graviton). Use it to find where time actually goes -- function-level
+      insight, visualizations, and guided recommendations derived from hardware-level
+      execution data -- before and after a change. Runnable standalone (see the
+      learn.arm.com install guide) or through the Arm Performix MCP server.
     example_use_case: >-
-      A JSON API runs more slowly than expected on Graviton. The agent uses
-      the Arm Performix MCP server to run the Code Hotspots recipe and traces
-      the slowdown to a parser using a generic fallback. The team enables the
-      parser's Arm SIMD implementation and repeats the profile and latency
-      test with the same workload to measure the improvement.
+      A team porting a JSON-heavy API from x86 to Graviton finds it ~40% slower in
+      staging than expected. The agent runs an Arm Performix recipe against the live
+      service on the Graviton box, pinpoints the cost in a parser byte-scanning loop
+      that fell back to a generic path with no Arm SIMD, swaps in a SIMD-enabled parser
+      build, and re-profiles to confirm latency drops back in line -- clearing the
+      migration to ship.
