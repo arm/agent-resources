@@ -14,7 +14,7 @@ resources:
       (Neoverse / Graviton). Use it to find where time actually goes -- function-level
       insight, visualizations, and guided recommendations derived from hardware-level
       execution data -- before and after a change. Runnable standalone (see the
-      learn.arm.com install guide) or through the Arm MCP Server's recipe tool.
+      learn.arm.com install guide) or through the Arm Performix MCP server.
     example_use_case: >-
       A team porting a JSON-heavy API from x86 to Graviton finds it ~40% slower in
       staging than expected. The agent runs an Arm Performix recipe against the live
