@@ -96,16 +96,16 @@ From [`registry/performance-optimization.yaml`](registry/performance-optimizatio
   url: https://github.com/arm/mcp
   category: mcp-servers
   when_to_use: >-
-    Gives an AI assistant Arm-specific tools -- semantic search over Arm docs and learning
-    resources, x86->Arm code-migration analysis, container-architecture checks, and running Arm
-    Performix profiling recipes over SSH. Reach for it when you need grounded Arm knowledge or
-    want to check, port, or profile code for Arm.
+    Use Arm MCP Server 4.0.0 or later to search Arm documentation and check
+    software compatibility with knowledge_base_search. For migration scans,
+    container image checks, and static assembly analysis, the agent follows
+    the server's skill instructions and runs commands in its own shell.
   example_use_case: >-
-    A team porting a Python/C++ service from x86 to Graviton is unsure which dependencies are
-    Arm-ready. The agent queries the Arm MCP Server to semantic-search Arm's docs and run a
-    migration and container-architecture scan across the codebase and image, gets back the
-    specific packages that need an aarch64 build plus the recommended fixes, and applies them so
-    the service builds and passes on Graviton.
+    A team is moving a Python service with a C++ extension from x86 to AWS
+    Graviton. The agent follows the migration and container inspection skills
+    to scan the source and check whether the base image supports linux/arm64.
+    It uses knowledge_base_search to find an Arm equivalent for an x86
+    intrinsic, updates the extension, and runs the tests on Graviton.
 ```
 
 ## How to contribute
